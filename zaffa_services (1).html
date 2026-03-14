@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فرقة الزفة الحجازية — الخدمات</title>
+<link rel="icon" type="image/png" href="WhatsApp_Image_2025-03-08_at_4.20.46_AM.png">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+
+/* ── ENTRANCE ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.anim-nav     { animation: fadeDown .6s ease both; }
+.anim-header  { animation: fadeUp  .7s ease both; animation-delay: .2s; }
+.anim-content { animation: fadeUp .8s ease both; animation-delay: .35s; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C96D;
+  --gold-dark: #8B6914;
+  --deep: #2C1A10;
+  --card: #3D2415;
+  --card2: #4A2D1A;
+  --text: #F5EDD8;
+  --muted: #9B8E6F;
+  --muted2: #6A5F48;
+  --purple: #6B3FA0;
+  --border: rgba(201,168,76,0.15);
+}
+
+html, body {
+  background: url('1.webp') center center / cover fixed;
+  background-color: #2C1A10;
+  color: #F5EDD8;
+  font-family: 'Cairo', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Stars */
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(0,0,0,0.45);
+}
+
+/* Top gold bar */
+.top-bar {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #8B6914, #C9A84C, #E8C96D, #C9A84C, #8B6914, transparent);
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 64px;
+  background: rgba(0,0,0,0.97);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(201,168,76,0.14);
+}
+
+.nav-logo {
+  font-family: 'Amiri', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #E8C96D;
+}
+
+.nav-home-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.28);
+  border-radius: 10px;
+  color: #E8C96D;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .25s, border-color .25s, transform .25s;
+}
+
+.nav-home-btn:hover {
+  background: rgba(201,168,76,0.18);
+  border-color: rgba(201,168,76,0.55);
+  transform: translateY(-2px);
+}
+
+.nav-home-btn svg {
+  width: 16px; height: 16px;
+  stroke: #E8C96D;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* HEADER */
+header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 55px 20px 40px;
+}
+
+.ornament {
+  font-family: 'Amiri', serif;
+  font-size: 1.2rem;
+  color: #C9A84C;
+  letter-spacing: 6px;
+  opacity: 0.65;
+  margin-bottom: 14px;
+}
+
+header h1 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, #8B6914, #E8C96D, #C9A84C);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+header p {
+  color: #9B8E6F;
+  font-size: 0.9rem;
+  font-weight: 300;
+  letter-spacing: 3px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 14px auto;
+}
+
+.dline {
+  height: 1px;
+  width: 70px;
+  background: linear-gradient(90deg, transparent, #C9A84C);
+}
+.dline.r { background: linear-gradient(90deg, #C9A84C, transparent); }
+.ddot { width: 6px; height: 6px; background: #C9A84C; transform: rotate(45deg); }
+
+/* MAIN */
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 20px 70px;
+}
+
+.sec-label {
+  position: relative;
+  text-align: center;
+  margin: 44px 0 22px;
+  font-size: 0.72rem;
+  letter-spacing: 4px;
+  color: #C9A84C;
+}
+
+.sec-label::before {
+  content: '';
+  position: absolute;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.sec-label span {
+  position: relative;
+  background: transparent;
+  padding: 0 18px;
+}
+
+/* GRIDS */
+.grid { display: grid; gap: 16px; }
+.g3 { grid-template-columns: repeat(3,1fr); }
+.g2 { grid-template-columns: repeat(2,1fr); }
+.g1 { grid-template-columns: 1fr; }
+
+@media(max-width:640px) { .g3 { grid-template-columns: repeat(2,1fr); } }
+@media(max-width:400px) { .g2, .g3 { grid-template-columns: 1fr 1fr; } }
+
+/* SERVICE BUTTON */
+.sbtn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px 16px;
+  background: #181626;
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 16px;
+  cursor: pointer;
+  color: #F5EDD8;
+  text-align: center;
+  overflow: hidden;
+  transition: border-color .3s, transform .3s, box-shadow .3s;
+}
+
+.sbtn::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+  transform: scaleX(0);
+  transition: transform .35s ease;
+}
+
+.sbtn:hover {
+  border-color: rgba(201,168,76,0.5);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.5), 0 0 20px rgba(201,168,76,0.07);
+}
+
+.sbtn:hover::after { transform: scaleX(1); }
+.sbtn:active { transform: translateY(-1px) scale(0.98); }
+
+/* Icon circle */
+.bicon {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(201,168,76,0.3);
+  background: rgba(201,168,76,0.06);
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color .3s, background .3s;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.bicon img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  opacity: .85;
+  transition: opacity .3s, transform .3s;
+}
+
+.sbtn:hover .bicon {
+  border-color: #C9A84C;
+  background: rgba(201,168,76,0.12);
+}
+
+.sbtn:hover .bicon img {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.blabel {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #F5EDD8;
+  transition: color .3s;
+}
+
+.sbtn:hover .blabel { color: #E8C96D; }
+
+.bsub {
+  font-size: 0.68rem;
+  color: #6A5F48;
+  letter-spacing: 1px;
+}
+
+/* HERO button */
+.hero-sbtn {
+  padding: 44px 24px;
+  background: linear-gradient(135deg, #3A2015, #4A2D1A, #3A2015);
+  border-color: rgba(201,168,76,0.3);
+  border-radius: 20px;
+}
+
+.hero-sbtn .bicon {
+  width: 70px; height: 70px;
+  border-color: rgba(201,168,76,0.5);
+  background: rgba(201,168,76,0.1);
+}
+
+.hero-sbtn .bicon img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.hero-sbtn .blabel { font-size: 1.5rem; }
+
+.glow-ring {
+  position: absolute;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.1);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  animation: pring 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+.glow-ring:nth-child(2) { animation-delay: 1.2s; }
+.glow-ring:nth-child(3) { animation-delay: 2.4s; }
+@keyframes pring {
+  0%   { transform: translate(-50%,-50%) scale(0.7); opacity: 0.5; }
+  100% { transform: translate(-50%,-50%) scale(2.8); opacity: 0; }
+}
+
+/* Featured purple */
+.fbtn {
+  background: linear-gradient(135deg, #3A2015, #4A2D1A);
+  border-color: rgba(107,63,160,0.25);
+}
+.fbtn::after { background: linear-gradient(90deg, transparent, #6B3FA0, transparent); }
+.fbtn:hover { border-color: rgba(107,63,160,0.55); }
+.fbtn .bicon { border-color: rgba(107,63,160,0.4); background: rgba(107,63,160,0.08); }
+.fbtn:hover .bicon { border-color: #a87de0; background: rgba(107,63,160,0.15); }
+.fbtn:hover .bicon img { opacity: 1; }
+
+/* FOOTER */
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 30px 20px;
+  border-top: 1px solid rgba(201,168,76,0.08);
+}
+
+footer p {
+  color: #6A5F48;
+  font-size: 0.78rem;
+  letter-spacing: 3px;
+  font-family: 'Amiri', serif;
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 28px; left: 50%;
+  transform: translateX(-50%) translateY(120px);
+  background: linear-gradient(135deg, #3A2015, #4A2D1A);
+  border: 1px solid #8B6914;
+  border-radius: 12px;
+  padding: 14px 28px;
+  color: #E8C96D;
+  font-size: 0.88rem;
+  font-weight: 700;
+  z-index: 9999;
+  white-space: nowrap;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.7);
+  transition: transform .4s cubic-bezier(.175,.885,.32,1.275);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ══ BOOKING MODAL ══ */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4,3,10,0.88);
+  backdrop-filter: blur(6px);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .3s ease, visibility .3s ease;
+}
+
+.overlay.open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(145deg, #181626, #4A2D1A);
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 22px;
+  padding: 40px 36px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.8);
+  transform: translateY(30px) scale(0.97);
+  transition: transform .4s cubic-bezier(.175,.885,.32,1.275);
+}
+
+.overlay.open .modal { transform: translateY(0) scale(1); }
+
+.modal-close {
+  position: absolute;
+  top: 16px; left: 16px;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.2);
+  background: rgba(201,168,76,0.06);
+  color: #9B8E6F;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s, color .2s;
+  line-height: 1;
+}
+.modal-close:hover { background: rgba(201,168,76,0.15); color: #E8C96D; }
+
+.modal-head { text-align: center; margin-bottom: 24px; }
+.modal-eye { font-size: .68rem; letter-spacing: 4px; color: #C9A84C; opacity: .75; margin-bottom: 8px; }
+.modal-title { font-family: 'Amiri', serif; font-size: 1.6rem; background: linear-gradient(135deg, #8B6914, #E8C96D); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.modal-badge { display: inline-block; padding: 4px 16px; background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); border-radius: 20px; color: #E8C96D; font-size: .82rem; font-weight: 700; margin-top: 8px; }
+
+.mdivider { display: flex; align-items: center; gap: 10px; margin: 18px 0; }
+.mdline { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,168,76,0.2), transparent); }
+.mddot { width: 5px; height: 5px; background: #8B6914; transform: rotate(45deg); }
+
+.frow2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media(max-width:480px) { .frow2 { grid-template-columns: 1fr; } }
+
+.fg { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+
+.fg label {
+  font-size: .7rem; letter-spacing: 2px; color: #9B8E6F;
+  display: flex; align-items: center; gap: 6px;
+}
+
+.req { color: #C9A84C; }
+.opt {
+  font-size: .58rem; background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.2); border-radius: 4px;
+  padding: 1px 6px; color: #9B8E6F;
+}
+
+.fg input, .fg select, .fg textarea {
+  background: rgba(44,26,16,0.6);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #F5EDD8;
+  font-family: 'Cairo', sans-serif;
+  font-size: .88rem;
+  outline: none;
+  width: 100%;
+  text-align: right;
+  transition: border-color .25s, box-shadow .25s;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus {
+  border-color: rgba(201,168,76,0.5);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.06);
+}
+.fg select option { background: #4A2D1A; }
+.fg input[readonly] { background: rgba(201,168,76,0.05); border-color: rgba(201,168,76,0.25); color: #E8C96D; }
+.fg textarea { resize: vertical; min-height: 80px; }
+
+.msub-btn {
+  width: 100%; padding: 15px; margin-top: 6px;
+  background: linear-gradient(135deg, #8B6914, #C9A84C);
+  color: #07060F;
+  font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 1rem;
+  border: none; border-radius: 12px; cursor: pointer;
+  transition: transform .25s, box-shadow .25s;
+  box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+}
+.msub-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,168,76,0.45); }
+
+/* Success */
+.success-view { display: none; text-align: center; padding: 20px 0; }
+.success-view.show { display: block; }
+.s-icon {
+  width: 70px; height: 70px; border-radius: 50%;
+  background: rgba(201,168,76,0.1); border: 2px solid rgba(201,168,76,0.4);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+}
+.s-icon svg { stroke: #C9A84C; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; width: 32px; height: 32px; }
+.s-title { font-family: 'Amiri', serif; font-size: 1.6rem; color: #E8C96D; margin-bottom: 10px; }
+.s-msg { color: #9B8E6F; font-size: .9rem; line-height: 1.8; }
+.s-note { color: #6A5F48; font-size: .72rem; margin-top: 14px; letter-spacing: 1px; border-top: 1px solid rgba(201,168,76,0.1); padding-top: 12px; }
+
+.modal::-webkit-scrollbar { width: 4px; }
+.modal::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.2); border-radius: 4px; }
+
+@media(max-width:600px) {
+  nav { padding: 0 16px; }
+  .nav-logo { font-size: 1rem; }
+  .modal { padding: 28px 18px; }
+}
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+<div class="top-bar"></div>
+
+<nav class="anim-nav">
+  <div class="nav-logo" style="display:flex; align-items:center; gap:10px;">
+    <img src="WhatsApp_Image_2025-03-08_at_4.20.46_AM.png" alt="شعار الفرقة" style="width:38px; height:38px; border-radius:50%; object-fit:cover; border:1.5px solid rgba(201,168,76,0.4); flex-shrink:0;">
+    فرقة الزفة الحجازية
+  </div>
+  <ul style="display:flex; gap:6px; list-style:none;">
+    <li><a href="index.html" style="display:block; padding:6px 16px; font-size:.85rem; font-weight:600; color:#9B8E6F; text-decoration:none; border-radius:8px; transition:color .25s, background .25s;" onmouseover="this.style.color='#E8C96D';this.style.background='rgba(201,168,76,0.12)'" onmouseout="this.style.color='#9B8E6F';this.style.background='transparent'">الرئيسية</a></li>
+    <li><a href="index.html#about" style="display:block; padding:6px 16px; font-size:.85rem; font-weight:600; color:#9B8E6F; text-decoration:none; border-radius:8px; transition:color .25s, background .25s;" onmouseover="this.style.color='#E8C96D';this.style.background='rgba(201,168,76,0.12)'" onmouseout="this.style.color='#9B8E6F';this.style.background='transparent'">نبذة عننا</a></li>
+    <li><a href="index.html#social" style="display:block; padding:6px 16px; font-size:.85rem; font-weight:600; color:#9B8E6F; text-decoration:none; border-radius:8px; transition:color .25s, background .25s;" onmouseover="this.style.color='#E8C96D';this.style.background='rgba(201,168,76,0.12)'" onmouseout="this.style.color='#9B8E6F';this.style.background='transparent'">تواصل معنا</a></li>
+    <li><a href="studio.html" style="display:block; padding:6px 16px; font-size:.85rem; font-weight:600; color:#9B8E6F; text-decoration:none; border-radius:8px; transition:color .25s, background .25s;" onmouseover="this.style.color='#E8C96D';this.style.background='rgba(201,168,76,0.12)'" onmouseout="this.style.color='#9B8E6F';this.style.background='transparent'">ستوديو</a></li>
+  </ul>
+</nav>
+
+<header class="anim-header">
+  <div class="ornament">— بسم الله الرحمن الرحيم —</div>
+  <h1>فرقة الزفة الحجازية</h1>
+  <div class="divider">
+    <div class="dline"></div>
+    <div class="ddot"></div>
+    <div class="dline r"></div>
+  </div>
+  <p>خدماتنا — اختر ما يناسب مناسبتك</p>
+</header>
+
+<main class="anim-content">
+
+  <!-- زفة عريس -->
+  <div class="sec-label"><span>الخدمة الرئيسية</span></div>
+  <div class="grid g1">
+    <button class="sbtn hero-sbtn" onclick="openModal('زفة عريس')">
+      <div class="glow-ring"></div><div class="glow-ring"></div><div class="glow-ring"></div>
+      <div class="bicon"><img src="WhatsApp_Image_2025-03-08_at_4.20.46_AM.png" alt="شعار الفرقة"></div>
+      <div class="blabel">زفة عريس</div>
+      <div class="bsub">احتفل بليلة العمر بأجمل زفة</div>
+    </button>
+  </div>
+
+  <!-- الفنون الحجازية والتراثية -->
+  <div class="sec-label"><span>الفنون الحجازية والتراثية</span></div>
+  <div class="grid g3">
+    <button class="sbtn" onclick="openModal('مجس حجازي')">
+      <div class="bicon"><img src="WhatsApp_Image_2025-03-08_at_4.20.46_AM.png" alt="شعار الفرقة"></div>
+      <div class="blabel">مجس حجازي</div><div class="bsub">أصالة الحجاز</div>
+    </button>
+    <button class="sbtn" onclick="openModal('دوسري')">
+      <div class="bicon"><img src="WhatsApp_Image_2025-03-08_at_4.20.46_AM.png" alt="شعار الفرقة"></div>
+      <div class="blabel">دوسري</div><div class="bsub">إيقاع تراثي</div>
+    </button>
+    <button class="sbtn" onclick="openModal('مزمار')">
+      <div class="bicon"><img src="WhatsApp_Image_2025-03-08_at_4.20.46_AM.png" alt="شعار الفرقة"></div>
+      <div class="blabel">مزمار</div><div class="bsub">نفخة حجازية</div>
+    </button>
+    <button class="sbtn" onclick="openModal('خبيتي')">
+      <div class="bicon"><img src="WhatsApp_Image_2025-03-08_at_4.20.46_AM.png" alt="شعار الفرقة"></div>
+      <div class="blabel">خبيتي</div><div class="bsub">فن تراثي أصيل</div>
+    </button>
+    <button class="sbtn" onclick="openModal('ينبعاوي')">
+      <div class="bicon"><img src="WhatsApp_Image_2025-03-08_at_4.20.46_AM.png" alt="شعار الفرقة"></div>
+      <div class="blabel">ينبعاوي</div><div class="bsub">من أجواء ينبع</div>
+    </button>
+    <button class="sbtn" onclick="openModal('شرح حضرمي')">
+      <div class="bicon"><img src="WhatsApp_Image_2025-03-08_at_4.20.46_AM.png" alt="شعار الفرقة"></div>
+      <div class="blabel">شرح حضرمي</div><div class="bsub">تراث حضرموت</div>
+    </button>
+  </div>
+
+  <!-- الرقصات والاستعراضات -->
+  <div class="sec-label"><span>الرقصات والاستعراضات</span></div>
+  <div class="grid g2">
+    <button class="sbtn" onclick="openModal('خطوة جنوبية')">
+      <div class="bicon"><img src="WhatsApp_Image_2025-03-08_at_4.20.46_AM.png" alt="شعار الفرقة"></div>
+      <div class="blabel">خطوة جنوبية</div><div class="bsub">استعراض جنوبي أصيل</div>
+    </button>
+    <button class="sbtn" onclick="openModal('العرضة السعودية')">
+      <div class="bicon"><img src="WhatsApp_Image_2025-03-08_at_4.20.46_AM.png" alt="شعار الفرقة"></div>
+      <div class="blabel">العرضة السعودية</div><div class="bsub">فخر الموروث الوطني</div>
+    </button>
+  </div>
+
+  <!-- التصوير والإنتاج -->
+  <div class="sec-label"><span>خدمات التصوير والإنتاج</span></div>
+  <div class="grid g3">
+    <button class="sbtn" onclick="openModal('تصوير فوتوغرافي')">
+      <div class="bicon"><img src="WhatsApp_Image_2025-03-08_at_4.20.46_AM.png" alt="شعار الفرقة"></div>
+      <div class="blabel">تصوير فوتوغرافي</div><div class="bsub">ذكريات لا تُنسى</div>
+    </button>
+    <button class="sbtn" onclick="openModal('تصوير فيديو')">
+      <div class="bicon"><img src="WhatsApp_Image_2025-03-08_at_4.20.46_AM.png" alt="شعار الفرقة"></div>
+      <div class="blabel">تصوير فيديو</div><div class="bsub">احتفظ باللحظات</div>
+    </button>
+    <button class="sbtn" onclick="openModal('مونتاج فيديو')">
+      <div class="bicon"><img src="WhatsApp_Image_2025-03-08_at_4.20.46_AM.png" alt="شعار الفرقة"></div>
+      <div class="blabel">مونتاج فيديو</div><div class="bsub">إنتاج احترافي</div>
+    </button>
+  </div>
+
+  <!-- خدمات أخرى -->
+  <div class="sec-label"><span>خدمات أخرى</span></div>
+  <div class="grid g3">
+    <button class="sbtn fbtn" onclick="openModal('سقيا زمزم')">
+      <div class="bicon"><img src="WhatsApp_Image_2025-03-08_at_4.20.46_AM.png" alt="شعار الفرقة"></div>
+      <div class="blabel">سقيا زمزم</div><div class="bsub">بركة وكرم</div>
+    </button>
+    <button class="sbtn fbtn" onclick="openModal('تنظيم مهرجانات')">
+      <div class="bicon"><img src="WhatsApp_Image_2025-03-08_at_4.20.46_AM.png" alt="شعار الفرقة"></div>
+      <div class="blabel">تنظيم مهرجانات</div><div class="bsub">فعاليات لا تُنسى</div>
+    </button>
+    <button class="sbtn fbtn" onclick="openModal('دي جي')">
+      <div class="bicon"><img src="WhatsApp_Image_2025-03-08_at_4.20.46_AM.png" alt="شعار الفرقة"></div>
+      <div class="blabel">دي جي</div><div class="bsub">أجواء حماسية</div>
+    </button>
+  </div>
+
+</main>
+
+<footer>
+  <div class="divider" style="margin-bottom:20px;">
+    <div class="dline"></div><div class="ddot"></div><div class="dline r"></div>
+  </div>
+  <div style="font-family:'Amiri',serif; font-size:1.5rem; background:linear-gradient(135deg,#8B6914,#E8C96D,#C9A84C); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:18px;">
+    فرقة الزفة الحجازية
+  </div>
+  <div style="display:flex; justify-content:center; gap:32px; flex-wrap:wrap; margin-bottom:20px;">
+    <a href="index.html" style="color:#6A5F48; font-size:.82rem; text-decoration:none; letter-spacing:2px; transition:color .2s;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='#6A5F48'">الرئيسية</a>
+    <a href="index.html#about" style="color:#6A5F48; font-size:.82rem; text-decoration:none; letter-spacing:2px; transition:color .2s;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='#6A5F48'">نبذة عنا</a>
+    <a href="#" style="color:#6A5F48; font-size:.82rem; text-decoration:none; letter-spacing:2px; transition:color .2s;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='#6A5F48'">الخدمات</a>
+    <a href="index.html#social" style="color:#6A5F48; font-size:.82rem; text-decoration:none; letter-spacing:2px; transition:color .2s;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='#6A5F48'">تواصل معنا</a>
+  </div>
+  <div style="height:1px; background:linear-gradient(90deg,transparent,rgba(201,168,76,0.15),transparent); margin-bottom:16px;"></div>
+  <p style="color:#6A5F48; font-size:.68rem; letter-spacing:3px; font-family:'Cairo',sans-serif;">
+    جميع الحقوق محفوظة &copy; 2026 — فرقة الزفة الحجازية
+  </p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- BOOKING MODAL -->
+<div class="overlay" id="overlay" onclick="bgClose(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <div id="formView">
+      <div class="modal-head">
+        <div class="modal-eye">احجز خدمتك الآن</div>
+        <div class="modal-title">نموذج الحجز</div>
+        <div class="modal-badge" id="svcBadge">—</div>
+      </div>
+
+      <div class="mdivider"><div class="mdline"></div><div class="mddot"></div><div class="mdline"></div></div>
+
+      <div class="frow2">
+        <div class="fg">
+          <label>الاسم الكامل <span class="req">*</span></label>
+          <input type="text" id="fn" placeholder="محمد عبدالله">
+        </div>
+        <div class="fg">
+          <label>رقم الجوال <span class="req">*</span></label>
+          <input type="tel" id="fp" placeholder="05xxxxxxxx">
+        </div>
+      </div>
+
+      <div class="fg">
+        <label>الخدمة المطلوبة <span class="req">*</span></label>
+        <input type="text" id="fsvc" readonly>
+      </div>
+
+      <div class="frow2">
+        <div class="fg">
+          <label>تاريخ المناسبة <span class="req">*</span></label>
+          <input type="date" id="fd">
+        </div>
+        <div class="fg">
+          <label>وقت البداية <span class="req">*</span></label>
+          <input type="time" id="ft">
+        </div>
+      </div>
+
+      <div class="frow2">
+        <div class="fg">
+          <label>عدد المدعوين <span class="opt">اختياري</span></label>
+          <input type="number" id="fg2" placeholder="مثلاً: 200" min="1">
+        </div>
+        <div class="fg">
+          <label>مدة الفعالية <span class="opt">اختياري</span></label>
+          <select id="fdur">
+            <option value="" disabled selected>المدة التقريبية</option>
+            <option>ساعة واحدة</option>
+            <option>ساعتان</option>
+            <option>3 ساعات</option>
+            <option>أكثر من 3 ساعات</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label>ملاحظات إضافية <span class="opt">اختياري</span></label>
+        <textarea id="fnotes" placeholder="أي تفاصيل أخرى..."></textarea>
+      </div>
+
+      <button class="msub-btn" onclick="submitBooking()">إرسال طلب الحجز</button>
+    </div>
+
+    <div class="success-view" id="successView">
+      <div class="s-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="s-title">تم طلبك ✓</div>
+      <p class="s-msg">سوف يتم التواصل معك من قبل الإدارة</p>
+      <p class="s-note">يرجى عدم الاستهزاء</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function openModal(name) {
+  document.getElementById('fsvc').value = name;
+  document.getElementById('svcBadge').textContent = name;
+  document.getElementById('formView').style.display = 'block';
+  document.getElementById('successView').classList.remove('show');
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function bgClose(e) {
+  if (e.target === document.getElementById('overlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+function submitBooking() {
+  const name  = document.getElementById('fn').value.trim();
+  const phone = document.getElementById('fp').value.trim();
+  const svc   = document.getElementById('fsvc').value;
+  const date  = document.getElementById('fd').value;
+  const time  = document.getElementById('ft').value;
+
+  if (!name || !phone || !date || !time) {
+    showToast('يرجى تعبئة جميع الحقول الإلزامية');
+    return;
+  }
+
+  const guests = document.getElementById('fg2').value;
+  const dur    = document.getElementById('fdur').value;
+  const notes  = document.getElementById('fnotes').value;
+
+  let msg =
+    '🌿 *طلب حجز — فرقة الزفة الحجازية*\n\n' +
+    '━━━━━━━━━━━━━━━━━\n' +
+    '👤 الاسم: ' + name + '\n' +
+    '📱 الجوال: ' + phone + '\n' +
+    '🎶 الخدمة: ' + svc + '\n' +
+    '📅 التاريخ: ' + date + '\n' +
+    '🕐 الوقت: ' + time + '\n' +
+    (guests ? '👥 عدد المدعوين: ' + guests + '\n' : '') +
+    (dur    ? '⏱ المدة: ' + dur + '\n' : '') +
+    (notes  ? '📝 ملاحظات: ' + notes + '\n' : '') +
+    '━━━━━━━━━━━━━━━━━';
+
+  const waUrl = 'https://wa.me/966502043433?text=' + encodeURIComponent(msg);
+  window.open(waUrl, '_blank');
+
+  document.getElementById('formView').style.display = 'none';
+  document.getElementById('successView').classList.add('show');
+}
+</script>
+
+</body>
+</html>

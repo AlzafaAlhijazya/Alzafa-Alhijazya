@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فرقة الزفة الحجازية — الاستوديو</title>
+<link rel="icon" type="image/png" href="WhatsApp_Image_2025-03-08_at_4.20.46_AM.png">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C96D;
+  --gold-dark: #8B6914;
+  --gold-dim: rgba(201,168,76,0.12);
+  --text: #F5EDD8;
+  --muted: #9B8E6F;
+  --muted2: #6A5F48;
+  --border: rgba(201,168,76,0.18);
+  --card: rgba(15,10,5,0.7);
+}
+
+body {
+  background: url('1.webp') center center / cover fixed;
+  background-color: #1a0e06;
+  color: var(--text);
+  font-family: 'Cairo', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(30px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeDown {
+  from { opacity:0; transform:translateY(-20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── TOP BAR ── */
+.top-bar {
+  position: relative; z-index: 10;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold-dark), var(--gold), var(--gold-light), var(--gold), var(--gold-dark), transparent);
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 64px;
+  background: rgba(0,0,0,0.97);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  animation: fadeDown .6s ease both;
+}
+
+.nav-logo {
+  font-family: 'Amiri', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo img {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(201,168,76,0.4);
+}
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+}
+
+.nav-links a {
+  display: block;
+  padding: 6px 16px;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: color .25s, background .25s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: var(--gold-light);
+  background: var(--gold-dim);
+}
+
+@media (max-width: 640px) {
+  nav { padding: 0 16px; }
+  .nav-logo span { display: none; }
+  .nav-links a { padding: 6px 10px; font-size: .75rem; }
+}
+
+/* ── HEADER ── */
+header {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 60px 24px 40px;
+  animation: fadeUp .7s ease both;
+  animation-delay: .15s;
+}
+
+.ornament {
+  font-family: 'Amiri', serif;
+  font-size: 1.1rem;
+  color: var(--gold);
+  letter-spacing: 6px;
+  opacity: .6;
+  margin-bottom: 14px;
+}
+
+header h1 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(2rem, 6vw, 3.8rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+}
+
+header p {
+  color: var(--muted);
+  font-size: .9rem;
+  letter-spacing: 3px;
+  font-weight: 300;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 14px auto;
+}
+.dline { height:1px; width:70px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.dline.r { background: linear-gradient(90deg, var(--gold), transparent); }
+.ddot { width:6px; height:6px; background: var(--gold); transform: rotate(45deg); }
+
+/* ── TABS ── */
+.tabs-wrap {
+  position: relative; z-index: 1;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 40px;
+  animation: fadeUp .7s ease both;
+  animation-delay: .25s;
+}
+
+.tab-btn {
+  padding: 10px 32px;
+  border-radius: 30px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  font-family: 'Cairo', sans-serif;
+  font-size: .88rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: all .3s ease;
+  backdrop-filter: blur(8px);
+}
+
+.tab-btn:hover {
+  border-color: rgba(201,168,76,0.5);
+  color: var(--gold-light);
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: #0a0812;
+  border-color: transparent;
+  box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+}
+
+/* ── MAIN ── */
+main {
+  position: relative; z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+  animation: fadeUp .8s ease both;
+  animation-delay: .35s;
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ── SECTION LABEL ── */
+.sec-label {
+  position: relative;
+  text-align: center;
+  margin: 0 0 32px;
+  font-size: .7rem;
+  letter-spacing: 5px;
+  color: var(--gold);
+  opacity: .8;
+}
+
+.sec-label::before {
+  content: '';
+  position: absolute;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.25), transparent);
+  top: 50%; left: 0;
+  transform: translateY(-50%);
+}
+
+.sec-label span {
+  position: relative;
+  background: transparent;
+  padding: 0 18px;
+}
+
+/* ── PHOTO GRID ── */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .photo-grid { grid-template-columns: 1fr; }
+}
+
+.photo-item {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  background: var(--card);
+  aspect-ratio: 4/3;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.photo-item:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 30px rgba(201,168,76,0.1);
+}
+
+.photo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .5s ease;
+}
+
+.photo-item:hover img { transform: scale(1.06); }
+
+.photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity .35s ease;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+}
+
+.photo-item:hover .photo-overlay { opacity: 1; }
+
+.photo-overlay span {
+  font-size: .8rem;
+  letter-spacing: 3px;
+  color: var(--gold-light);
+  font-family: 'Amiri', serif;
+}
+
+/* Zoom icon */
+.zoom-icon {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.6);
+  border: 1px solid rgba(201,168,76,0.3);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+.photo-item:hover .zoom-icon { opacity: 1; }
+
+.zoom-icon svg {
+  width: 16px; height: 16px;
+  stroke: var(--gold);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* ── VIDEO GRID ── */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 700px) {
+  .video-grid { grid-template-columns: 1fr; }
+}
+
+.video-item {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--card);
+  backdrop-filter: blur(8px);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.video-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 45px rgba(0,0,0,0.6), 0 0 25px rgba(201,168,76,0.08);
+}
+
+.video-item video {
+  width: 100%;
+  display: block;
+  max-height: 340px;
+  object-fit: cover;
+  background: #000;
+}
+
+.video-meta {
+  padding: 16px 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.video-num {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--gold-dim);
+  border: 1px solid rgba(201,168,76,0.3);
+  color: var(--gold);
+  font-size: .75rem;
+  font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.video-title {
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.video-sub {
+  font-size: .68rem;
+  color: var(--muted2);
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+/* ── LIGHTBOX ── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .3s ease, visibility .3s ease;
+}
+
+.lightbox.open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.lightbox img {
+  max-width: 92vw;
+  max-height: 88vh;
+  border-radius: 12px;
+  border: 1px solid rgba(201,168,76,0.2);
+  box-shadow: 0 20px 80px rgba(0,0,0,0.8);
+  object-fit: contain;
+  transform: scale(0.9);
+  transition: transform .4s cubic-bezier(.175,.885,.32,1.275);
+}
+
+.lightbox.open img { transform: scale(1); }
+
+.lightbox-close {
+  position: absolute;
+  top: 20px; left: 20px;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.3);
+  color: var(--gold-light);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s;
+}
+.lightbox-close:hover { background: rgba(201,168,76,0.2); }
+
+/* ── FOOTER ── */
+footer {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 30px 20px;
+  border-top: 1px solid rgba(201,168,76,0.08);
+}
+
+.footer-logo {
+  font-family: 'Amiri', serif;
+  font-size: 1.4rem;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 14px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.footer-links a {
+  font-size: .75rem;
+  color: var(--muted2);
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: color .2s;
+}
+
+.footer-links a:hover { color: var(--gold); }
+
+.footer-copy {
+  font-size: .68rem;
+  color: var(--muted2);
+  letter-spacing: 2px;
+  opacity: .6;
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar"></div>
+
+<nav>
+  <div class="nav-logo">
+    <img src="WhatsApp_Image_2025-03-08_at_4.20.46_AM.png" alt="شعار الفرقة">
+    <span>فرقة الزفة الحجازية</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="index.html#about">نبذة عننا</a></li>
+    <li><a href="index.html#social">تواصل معنا</a></li>
+    <li><a href="studio.html" class="active">ستوديو</a></li>
+  </ul>
+</nav>
+
+<header>
+  <div class="ornament">— الاستوديو —</div>
+  <h1>معرض الفرقة</h1>
+  <div class="divider">
+    <div class="dline"></div>
+    <div class="ddot"></div>
+    <div class="dline r"></div>
+  </div>
+  <p>صور وفيديوهات من أجمل مناسباتنا</p>
+</header>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <button class="tab-btn active" onclick="switchTab('photos', this)">الصور</button>
+  <button class="tab-btn" onclick="switchTab('videos', this)">الفيديوهات</button>
+</div>
+
+<main>
+
+  <!-- ── PHOTOS ── -->
+  <div class="tab-content active" id="tab-photos">
+    <div class="sec-label"><span>معرض الصور</span></div>
+    <div class="photo-grid">
+
+      <div class="photo-item" onclick="openLightbox('IMG-20241123-WA0003.webp')">
+        <img src="IMG-20241123-WA0003.webp" alt="صورة 1" loading="lazy">
+        <div class="zoom-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div class="photo-overlay"><span>فرقة الزفة الحجازية</span></div>
+      </div>
+
+      <div class="photo-item" onclick="openLightbox('IMG-20241123-WA0007.webp')">
+        <img src="IMG-20241123-WA0007.webp" alt="صورة 2" loading="lazy">
+        <div class="zoom-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div class="photo-overlay"><span>فرقة الزفة الحجازية</span></div>
+      </div>
+
+      <div class="photo-item" onclick="openLightbox('IMG-20241123-WA0008.webp')">
+        <img src="IMG-20241123-WA0008.webp" alt="صورة 3" loading="lazy">
+        <div class="zoom-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div class="photo-overlay"><span>فرقة الزفة الحجازية</span></div>
+      </div>
+
+      <div class="photo-item" onclick="openLightbox('IMG-20241123-WA0006.webp')">
+        <img src="IMG-20241123-WA0006.webp" alt="صورة 4" loading="lazy">
+        <div class="zoom-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div class="photo-overlay"><span>فرقة الزفة الحجازية</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── VIDEOS ── -->
+  <div class="tab-content" id="tab-videos">
+    <div class="sec-label"><span>معرض الفيديوهات</span></div>
+    <div class="video-grid">
+
+      <div class="video-item">
+        <video controls preload="metadata" poster="">
+          <source src="WhatsApp Video 2026-03-14 at 6.07.46 PM.mp4" type="video/mp4">
+        </video>
+        <div class="video-meta">
+          <div class="video-num">1</div>
+          <div>
+            <div class="video-title">فيديو الفرقة</div>
+            <div class="video-sub">فرقة الزفة الحجازية</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-item">
+        <video controls preload="metadata" poster="">
+          <source src="WhatsApp Video 2026-03-14 at 6.08.24 PM.mp4" type="video/mp4">
+        </video>
+        <div class="video-meta">
+          <div class="video-num">2</div>
+          <div>
+            <div class="video-title">فيديو الفرقة</div>
+            <div class="video-sub">فرقة الزفة الحجازية</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="divider" style="margin-bottom:16px;">
+    <div class="dline"></div><div class="ddot"></div><div class="dline r"></div>
+  </div>
+  <div class="footer-logo">فرقة الزفة الحجازية</div>
+  <div class="footer-links">
+    <a href="index.html">الرئيسية</a>
+    <a href="index.html#about">نبذة عنا</a>
+    <a href="zaffa_services.html">الخدمات</a>
+    <a href="studio.html">ستوديو</a>
+    <a href="index.html#social">تواصل معنا</a>
+  </div>
+  <p class="footer-copy">جميع الحقوق محفوظة &copy; 2026 — فرقة الزفة الحجازية</p>
+</footer>
+
+<script>
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function openLightbox(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox(e) {
+  if (!e || e.target === document.getElementById('lightbox') || e.target.classList.contains('lightbox-close')) {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(() => document.getElementById('lightbox-img').src = '', 300);
+  }
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox({ target: document.getElementById('lightbox') }); });
+</script>
+
+</body>
+</html>
